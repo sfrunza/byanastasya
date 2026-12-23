@@ -69,6 +69,8 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    portfolio: Portfolio;
+    brands: Brand;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,6 +80,8 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    portfolio: PortfolioSelect<false> | PortfolioSelect<true>;
+    brands: BrandsSelect<false> | BrandsSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -87,8 +91,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    site: Site;
+  };
+  globalsSelect: {
+    site: SiteSelect<false> | SiteSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -150,6 +158,7 @@ export interface User {
 export interface Media {
   id: number;
   alt: string;
+  caption?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -160,6 +169,42 @@ export interface Media {
   filesize?: number | null;
   width?: number | null;
   height?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio".
+ */
+export interface Portfolio {
+  id: number;
+  _order?: string | null;
+  title: string;
+  asset: number | Media;
+  /**
+   * Optional cover image for video items.
+   */
+  poster?: (number | null) | Media;
+  brand?: string | null;
+  description?: string | null;
+  featured?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands".
+ */
+export interface Brand {
+  id: number;
+  _order?: string | null;
+  name: string;
+  logo: number | Media;
+  /**
+   * Optional link to the brand website.
+   */
+  url?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -192,6 +237,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'media';
         value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'portfolio';
+        value: number | Portfolio;
+      } | null)
+    | ({
+        relationTo: 'brands';
+        value: number | Brand;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -264,6 +317,7 @@ export interface UsersSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  caption?: T;
   _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -274,6 +328,34 @@ export interface MediaSelect<T extends boolean = true> {
   filesize?: T;
   width?: T;
   height?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portfolio_select".
+ */
+export interface PortfolioSelect<T extends boolean = true> {
+  _order?: T;
+  title?: T;
+  asset?: T;
+  poster?: T;
+  brand?: T;
+  description?: T;
+  featured?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "brands_select".
+ */
+export interface BrandsSelect<T extends boolean = true> {
+  _order?: T;
+  name?: T;
+  logo?: T;
+  url?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -314,6 +396,135 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site".
+ */
+export interface Site {
+  id: number;
+  siteName: string;
+  tagline?: string | null;
+  headerCtaLabel?: string | null;
+  headerCtaHref?: string | null;
+  heroEyebrow?: string | null;
+  headline: string;
+  subheadline?: string | null;
+  /**
+   * Intro photo or video for the hero section.
+   */
+  media?: (number | null) | Media;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  portfolioHeading?: string | null;
+  portfolioLinkLabel?: string | null;
+  portfolioLinkHref?: string | null;
+  aboutGreeting?: string | null;
+  aboutHeading?: string | null;
+  aboutBody?: string | null;
+  aboutPhoto?: (number | null) | Media;
+  aboutSignoff?: string | null;
+  servicesHeading?: string | null;
+  services?:
+    | {
+        title: string;
+        icon: 'video' | 'camera' | 'package' | 'message' | 'mic' | 'sparkles';
+        id?: string | null;
+      }[]
+    | null;
+  testimonialsHeading?: string | null;
+  testimonials?:
+    | {
+        quote: string;
+        authorName?: string | null;
+        authorInitial?: string | null;
+        rating?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  brandsHeading?: string | null;
+  contactHeading?: string | null;
+  /**
+   * Background image for the contact section.
+   */
+  contactBackground?: (number | null) | Media;
+  email?: string | null;
+  socials?:
+    | {
+        platform: 'instagram' | 'tiktok' | 'youtube' | 'linkedin' | 'x' | 'email' | 'other';
+        url: string;
+        /**
+         * Optional custom label (defaults to platform name).
+         */
+        label?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  metaTitle?: string | null;
+  metaDescription?: string | null;
+  ogImage?: (number | null) | Media;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site_select".
+ */
+export interface SiteSelect<T extends boolean = true> {
+  siteName?: T;
+  tagline?: T;
+  headerCtaLabel?: T;
+  headerCtaHref?: T;
+  heroEyebrow?: T;
+  headline?: T;
+  subheadline?: T;
+  media?: T;
+  ctaLabel?: T;
+  ctaHref?: T;
+  portfolioHeading?: T;
+  portfolioLinkLabel?: T;
+  portfolioLinkHref?: T;
+  aboutGreeting?: T;
+  aboutHeading?: T;
+  aboutBody?: T;
+  aboutPhoto?: T;
+  aboutSignoff?: T;
+  servicesHeading?: T;
+  services?:
+    | T
+    | {
+        title?: T;
+        icon?: T;
+        id?: T;
+      };
+  testimonialsHeading?: T;
+  testimonials?:
+    | T
+    | {
+        quote?: T;
+        authorName?: T;
+        authorInitial?: T;
+        rating?: T;
+        id?: T;
+      };
+  brandsHeading?: T;
+  contactHeading?: T;
+  contactBackground?: T;
+  email?: T;
+  socials?:
+    | T
+    | {
+        platform?: T;
+        url?: T;
+        label?: T;
+        id?: T;
+      };
+  metaTitle?: T;
+  metaDescription?: T;
+  ogImage?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

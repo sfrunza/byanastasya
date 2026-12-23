@@ -8,9 +8,13 @@ import { CloudflareContext, getCloudflareContext } from '@opennextjs/cloudflare'
 import { GetPlatformProxyOptions } from 'wrangler'
 import { r2Storage } from '@payloadcms/storage-r2'
 
-import { Users } from './collections/Users'
+import { Brands } from './collections/Brands'
 import { Media } from './collections/Media'
-import migrations from './db/migrations'
+import { Portfolio } from './collections/Portfolio'
+import { Users } from './collections/Users'
+import { Site } from './globals/Site'
+import { migrations } from './migrations'
+import { fixDevRangeRequests } from './plugins/fixDevRangeRequests'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -64,7 +68,8 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Portfolio, Brands],
+  globals: [Site],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -72,13 +77,16 @@ export default buildConfig({
   },
   db: sqliteD1Adapter({
     binding: cloudflare.env.D1,
+    prodMigrations: migrations,
   }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins: [
     r2Storage({
       bucket: cloudflare.env.R2,
+      clientUploads: true,
       collections: { media: true },
     }),
+    fixDevRangeRequests,
   ],
 })
 
