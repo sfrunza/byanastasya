@@ -13,7 +13,6 @@ import { Media } from './collections/Media'
 import { Portfolio } from './collections/Portfolio'
 import { Users } from './collections/Users'
 import { Site } from './globals/Site'
-import { migrations } from './migrations'
 import { fixDevRangeRequests } from './plugins/fixDevRangeRequests'
 
 const filename = fileURLToPath(import.meta.url)
@@ -77,7 +76,6 @@ export default buildConfig({
   },
   db: sqliteD1Adapter({
     binding: cloudflare.env.D1,
-    prodMigrations: migrations,
   }),
   logger: isProduction ? cloudflareLogger : undefined,
   plugins: [

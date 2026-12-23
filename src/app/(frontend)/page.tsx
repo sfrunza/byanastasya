@@ -16,6 +16,9 @@ import { withSiteDefaults, type SiteContent } from '@/lib/siteContent'
 import type { Brand, Media, Portfolio, Site } from '@/payload-types'
 import config from '@/payload.config'
 
+// Render on each request so edits in the admin show up without a new deploy.
+export const dynamic = 'force-dynamic'
+
 async function getPageData() {
   const payload = await getPayload({ config: await config })
 
