@@ -68,6 +68,10 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
+  auth: {
+    // Cloudflare Workers doesn't support Payload's default of 600,000.
+    passwordHashIterations: 100000,
+  },
   collections: [Users, Media, Portfolio, Brands],
   globals: [Site],
   editor: lexicalEditor(),
