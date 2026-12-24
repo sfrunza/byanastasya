@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   images: {
+    // The /_next/image optimizer needs a Cloudflare Images binding on Workers; serve files directly instead.
+    unoptimized: true,
     localPatterns: [
       {
         pathname: '/api/media/file/**',
