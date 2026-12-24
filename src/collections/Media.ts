@@ -36,6 +36,8 @@ export const Media: CollectionConfig = {
   upload: {
     crop: false,
     focalPoint: false,
+    // With R2 client uploads, mimeTypes alone forces the Worker to re-download the whole file on save.
+    allowRestrictedFileTypes: true,
     mimeTypes: ['image/*', 'video/mp4', 'video/webm', 'video/quicktime'],
   },
 }
