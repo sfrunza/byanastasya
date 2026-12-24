@@ -5,6 +5,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { Button } from '@/components/ui/button'
 import type { Media } from '@/payload-types'
 import type { SiteContent } from '@/lib/siteContent'
+import { Eyebrow } from './Eyebrow'
 
 type HeroSectionProps = {
   content: SiteContent
@@ -54,19 +55,13 @@ export function HeroSection({ content, heroMedia }: HeroSectionProps) {
         )}
         <div
           aria-hidden
-          className="absolute inset-0 bg-linear-to-r from-background/85 to-transparent"
+          className="absolute inset-0 bg-linear-to-r from-background via-background/15 to-transparent"
         />
       </div>
 
       <div className="absolute inset-0 z-10 mx-auto flex max-w-[120rem] items-center px-5 pb-16 pt-28 md:px-10 md:pt-24 lg:px-16 xl:px-20">
         <div className="w-full max-w-136">
-          <div className="mb-7 flex items-center gap-4 md:mb-9">
-            <p className="shrink-0 text-sm font-medium tracking-[0.32em] text-foreground/80 uppercase">
-              {content.heroEyebrow}
-            </p>
-            <span className="h-px w-full max-w-30 bg-foreground/25 md:max-w-38" />
-          </div>
-
+          <Eyebrow text={content.heroEyebrow} className="mb-7 md:mb-9" />
           <Headline text={content.headline} />
 
           {content.subheadline ? (

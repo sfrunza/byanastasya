@@ -53,13 +53,17 @@ export function MediaAsset({
   return (
     <Image
       alt={media.alt}
-      className={cn(fill ? 'object-cover' : 'h-full w-full object-cover', imageClassName ?? className)}
+      className={cn(
+        fill ? 'object-cover' : 'h-full w-full object-cover',
+        imageClassName ?? className,
+      )}
       fill={fill}
       height={fill ? undefined : (media.height ?? 800)}
       priority={priority}
       sizes={sizes}
       src={url}
       width={fill ? undefined : (media.width ?? 1200)}
+      loading="eager"
     />
   )
 }

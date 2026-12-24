@@ -63,7 +63,7 @@ function PhoneVideo({ src, poster, title }: { src: string; poster?: string; titl
   return (
     <>
       <video
-        className="absolute inset-0 size-full object-cover"
+        className="size-full object-cover"
         data-portfolio-video
         loop
         onPause={() => setIsPlaying(false)}
@@ -77,7 +77,7 @@ function PhoneVideo({ src, poster, title }: { src: string; poster?: string; titl
       />
       <button
         aria-label={`${isPlaying ? 'Pause' : 'Play'} ${title}`}
-        className="absolute inset-0 z-10 cursor-pointer rounded-[1.625rem] outline-none focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:ring-inset"
+        className="inset-0 z-10 cursor-pointer rounded-[1.625rem] outline-none focus-visible:ring-3 focus-visible:ring-white/80 focus-visible:ring-inset"
         onClick={togglePlayback}
         type="button"
       >

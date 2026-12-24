@@ -15,8 +15,7 @@ type SiteHeaderProps = {
 const navItems = [
   { href: '#work', label: 'Portfolio' },
   { href: '#about', label: 'About' },
-  { href: '#services', label: 'Services' },
-  { href: '#reviews', label: 'Reviews' },
+  { href: '#brands', label: 'Brands' },
 ]
 
 function SocialLinkIcon({ platform }: { platform: string }) {

@@ -11,10 +11,11 @@ import { Card, CardContent } from '@/components/ui/card'
 import { defaultSite } from '@/lib/defaultSite'
 import { getMediaUrl, isMedia } from '@/lib/media'
 import { getSocialLabel } from '@/lib/socialLabels'
-import { ServiceIcon } from '@/lib/serviceIcons'
+// import { ServiceIcon } from '@/lib/serviceIcons'
 import { withSiteDefaults, type SiteContent } from '@/lib/siteContent'
 import type { Brand, Media, Portfolio, Site } from '@/payload-types'
 import config from '@/payload.config'
+import { Eyebrow } from '@/components/Eyebrow'
 
 // Render on each request so edits in the admin show up without a new deploy.
 export const dynamic = 'force-dynamic'
@@ -97,13 +98,15 @@ export default async function HomePage() {
   const contactBackground = resolveMedia(content.contactBackground)
 
   return (
-    <div className="bg-background text-foreground" id="top">
-      <HeroSection content={content} heroMedia={heroMedia} />
-
-      <main>
-        <section className="mx-auto max-w-6xl px-4 py-16 md:px-6" id="work">
+    <>
+      <main className="space-y-12 bg-background" id="top">
+        <HeroSection content={content} heroMedia={heroMedia} />
+        <section className="mx-auto max-w-360 px-4 py-16 md:px-6" id="work">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="font-serif text-4xl md:text-5xl">{content.portfolioHeading}</h2>
+            <div>
+              <Eyebrow text="Portfolio" className="mb-4" />
+              <h2 className="font-serif text-4xl md:text-5xl">{content.portfolioHeading}</h2>
+            </div>
             <a
               className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
               href={content.portfolioLinkHref || '#work'}
@@ -118,7 +121,7 @@ export default async function HomePage() {
               Portfolio items will appear here once published in the admin.
             </p>
           ) : (
-            <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-5">
               {portfolio.map((item) => {
                 const asset = resolveMedia(item.asset)
                 const poster = resolveMedia(item.poster)
@@ -137,10 +140,10 @@ export default async function HomePage() {
           )}
         </section>
 
-        <section className="mx-auto max-w-6xl px-4 py-16 md:px-6" id="about">
-          <div className="grid items-center gap-10 md:grid-cols-2">
+        <section className="px-5 md:px-10 lg:px-16 xl:px-20 bg-card" id="about">
+          <div className="grid items-center gap-16 md:grid-cols-2">
             {aboutPhoto ? (
-              <div className="overflow-hidden rounded-4xl ring-1 ring-foreground/10">
+              <div className="overflow-hidden">
                 <MediaAsset
                   className="h-full w-full object-cover"
                   media={aboutPhoto}
@@ -148,11 +151,12 @@ export default async function HomePage() {
                 />
               </div>
             ) : null}
-            <div className="space-y-5">
+            <div className="space-y-4 py-5">
+              <Eyebrow text="About me" className="mb-4" />
               <h2 className="font-serif text-4xl md:text-5xl">{content.aboutGreeting}</h2>
               {content.aboutBody ? (
                 content.aboutBody.split('\n').map((paragraph, index) => (
-                  <p className="text-muted-foreground" key={index}>
+                  <p className="text-muted-foreground max-w-md" key={index}>
                     {paragraph}
                   </p>
                 ))
@@ -166,8 +170,8 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="border-y border-border/60 bg-secondary/40 py-16" id="services">
-          <div className="mx-auto max-w-6xl px-4 md:px-6">
+        {/* <section className="border-y border-border/60 bg-secondary/40 py-16" id="services">
+          <div className="mx-auto max-w-360 px-4 md:px-6">
             <h2 className="mb-10 text-center font-serif text-4xl md:text-5xl">
               {content.servicesHeading}
             </h2>
@@ -185,19 +189,22 @@ export default async function HomePage() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {brands.length > 0 ? (
-          <section className="mx-auto max-w-6xl px-4 py-12 md:px-6">
-            <h2 className="mb-6 text-center font-serif text-3xl">{content.brandsHeading}</h2>
-            <ul className="flex flex-wrap items-center justify-center gap-6">
+          <section className="mx-auto max-w-360 px-4 py-12 md:px-6" id="brands">
+            <h2>
+              <Eyebrow text={content.brandsHeading} className="mb-6" />
+              {/* {content.brandsHeading} */}
+            </h2>
+            <ul className="flex flex-wrap items-center gap-6">
               {brands.map((brand) => {
                 const logo = resolveMedia(brand.logo)
                 if (!logo?.url) return null
                 const item = (
                   <Image
                     alt={logo.alt || brand.name}
-                    className="h-10 w-auto object-contain opacity-80"
+                    className="h-10 w-auto object-contain"
                     height={40}
                     src={logo.url}
                     width={120}
@@ -235,15 +242,13 @@ export default async function HomePage() {
               className="absolute inset-0 bg-[linear-gradient(135deg,#e8dece,#d9c9b2)]"
             />
           )}
-          <div className="absolute inset-0 bg-background/55 backdrop-blur-[2px]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 md:grid-cols-2 md:px-6">
-            <div className="space-y-4">
-              <h2 className="max-w-md font-serif text-5xl leading-tight md:text-6xl">
+          {/* <div className="absolute inset-0 bg-background/55 backdrop-blur-[2px]" /> */}
+          <div className="relative mx-auto grid max-w-360 items-center gap-10 px-4 md:grid-cols-2 md:px-6">
+            <div className="space-y-4 text-white">
+              <Eyebrow text="Let's collaborate" whiteText />
+              <h2 className="max-w-xl font-serif text-5xl leading-tight md:text-6xl">
                 {content.contactHeading}
               </h2>
-              <p className="max-w-md text-muted-foreground">
-                Open to UGC collaborations and brand partnerships.
-              </p>
             </div>
             <Card className="border-none bg-background/85 py-6 shadow-xl ring-1 ring-foreground/10 backdrop-blur-sm">
               <CardContent className="space-y-5 px-6">
@@ -283,9 +288,9 @@ export default async function HomePage() {
         </section>
       </main>
 
-      <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
+      {/* <footer className="border-t border-border/60 py-8 text-center text-sm text-muted-foreground">
         © {new Date().getFullYear()} {content.siteName}
-      </footer>
-    </div>
+      </footer> */}
+    </>
   )
 }
