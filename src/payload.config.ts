@@ -73,6 +73,8 @@ export default buildConfig({
     passwordHashIterations: 100000,
   },
   collections: [Users, Media, Portfolio, Brands],
+  // TEMPORARY: shows real error messages in API responses. Remove after debugging.
+  debug: true,
   globals: [Site],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
